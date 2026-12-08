@@ -149,8 +149,12 @@ def solve_case(items, W):
 
 
 def main():
-    in_dir = "/input"
-    out_dir = "/output"
+    # The grader mounts the batch under /input and collects answers from
+    # /output; locally (grade-local --driver process) those are passed as
+    # MAKEFUN_INPUT_DIR / MAKEFUN_OUTPUT_DIR instead. Same contract either
+    # way: read the only .in file, write <id>.out.
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     names = os.listdir(in_dir)
     in_path = os.path.join(in_dir, names[0])
     stem = names[0]
